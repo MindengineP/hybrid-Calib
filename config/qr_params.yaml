@@ -1,0 +1,82 @@
+fast_calib:
+  ros__parameters:
+    # Camera intrinsics  
+    # mid360
+    fx: 522.123514287681
+    fy: 522.275153384482
+    cx: 773.466430504725
+    cy: 534.053165700174
+    k1: 0.00324949759262203
+    k2: -0.0171040538369167
+    p1: 0.000669657443377146
+    p2: -0.000350205468789575
+
+    # avia
+    # fx: 1215.31801774424
+    # fy: 1214.72961288138
+    # cx: 1047.86571859677
+    # cy: 745.068353101898
+    # k1: -0.33574781188503
+    # k2: 0.10996870793601
+    # p1: 0.000157303079833973
+    # p2: 0.000544930726278493
+
+    # ouster
+    # fx: 1466.16500795563
+    # fy: 1465.32657394431
+    # cx: 1214.39964380518
+    # cy: 1010.97681425650
+    # k1: -0.0458344972140773
+    # k2: 0.0896961240772692
+    # p1: -0.000731746350601389
+    # p2: -0.000201478932371979
+
+    # Calibration target parameters
+    # Board size: 1.2m x 1.0m, origin at top-left corner
+    # Circle positions: 0.1m@(0.4,0.3), 0.12m@(0.8,0.3), 0.08m@(0.6,0.85) relative to top-left
+    # Center concentric circle: inner 0.055m, outer 0.11m at board center (0.6, 0.5)
+    marker_size: 0.20 # ArUco marker size (our test data uses 0.16m; adjust to match your marker size)
+    delta_width_qr_center: 0.55 # Half the distance between the centers of two markers in the horizontal direction 
+    delta_height_qr_center: 0.35 # Half the distance between the centers of two markers in the vertical direction
+    delta_width_circles: 0.5 # Distance between the centers of two circles in the horizontal direction (legacy, not used in new layout)
+    delta_height_circles: 0.4 # Distance between the centers of two circles in the vertical direction (legacy, not used in new layout)
+    # Three outer circles with different radii (positions relative to board center)
+    circle_1_radius: 0.10  # First circle radius
+    circle_1_x: -0.2       # X position relative to center (0.4 - 0.6)
+    circle_1_y: -0.2       # Y position relative to center (0.3 - 0.5)
+    circle_2_radius: 0.12  # Second circle radius
+    circle_2_x: 0.2        # X position relative to center (0.8 - 0.6)
+    circle_2_y: -0.2       # Y position relative to center (0.3 - 0.5)
+    circle_3_radius: 0.08  # Third circle radius
+    circle_3_x: 0.0        # X position relative to center (0.6 - 0.6)
+    circle_3_y: 0.35       # Y position relative to center (0.85 - 0.5)
+    # Legacy parameters (kept for compatibility, but not used)
+    circle_radius: 0.10 # Legacy: average radius of small circles
+    center_circle_radius: 0.11 # Outer radius of center concentric circle
+    # Concentric circle parameters (for visual detection of center circle)
+    concentric_inner_radius: 0.055 # Inner radius of the concentric circle (hollow center)
+    concentric_outer_radius: 0.11  # Outer radius of the concentric circle (black ring)
+    # Legacy layout parameters (not used in new layout, kept for compatibility)
+    circle_top_left_x: -0.2 # Legacy: X position of first circle relative to center
+    circle_top_left_y: -0.2 # Legacy: Y position of first circle relative to center
+    circle_top_right_x: 0.2 # Legacy: X position of second circle relative to center
+    circle_top_right_y: -0.2 # Legacy: Y position of second circle relative to center
+    circle_bottom_x: 0.0    # Legacy: X position of third circle relative to center
+    circle_bottom_y: 0.35   # Legacy: Y position of third circle relative to center 
+    min_detected_markers: 3  # Minimum number of ArUco markers to detect
+
+    # Distance filter
+    x_min: 1.5
+    x_max: 3.0
+    y_min: -1.5
+    y_max: 2.0
+    z_min: -0.5 # avia and mid360: -0.5 ouster: -0.8
+    z_max: 2.0
+
+    # Input
+    lidar_topic: "/livox/lidar" # /ouster/points /livox/lidar
+    bag_path: "/modify/path/FAST-Calib-ROS2/calib_data/mid360_11"
+    image_path: "/modify/path/FAST-Calib-ROS2/calib_data/mid360_11/11.png"
+
+    # Output
+    output_path: "/modify/path/FAST-Calib-ROS2/output"
